@@ -56,6 +56,14 @@ $ du -h db/bitcoin/
 
 See [extra configuration suggestions](config.md#extra-configuration-suggestions) that you might want to consider.
 
+The first `bindex::chain` line above reports 1001 blocks at height 1000
+because the index starts at height 0 (genesis). To check that line against
+your mainnet node, run `bitcoin-cli getblockhash 1000`. The result should
+match the log's `block=` value, starting with `00000000c9379837`.
+For an independent check, look up height 1000 in a Bitcoin explorer from
+[Chain.Love](https://bitcoin.chain.love/toolbox/explorers). This check uses only a
+public block height and keeps your wallet addresses local.
+
 ## Electrum client
 
 If you happen to use the Electrum client from [the *beta* Debian repository](binaries.md#native-os-packages), it's pre-configured out-of-the-box already
